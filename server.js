@@ -5,7 +5,7 @@ const app = express();
 const db = require("./db");
 app.use(express.json());
 
-//register route
+
 async function checkWebsite(url) {
     const startedAt = performance.now();
     
@@ -24,6 +24,7 @@ async function checkWebsite(url) {
   }
 }
 
+//register route
 app.get("/check", async function (req, res) {
   const result = await checkWebsite("https://example.com");
   res.json(result);
@@ -101,7 +102,11 @@ async function checkAllMonitors() {
       await checkAndSave(monitor);
     }
   } catch (error) {
-    console.error("Automatic check failed:", error);
+  return {
+    status: "Down",
+    statusCode: null,
+    responseTimeMs: null,
+  };
   } finally {
     setTimeout(checkAllMonitors, 60_000);
   }
